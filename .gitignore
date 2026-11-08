@@ -1,0 +1,22 @@
+# secrets and local state
+.env
+.kwork_token.json
+config.yaml
+chrome-profile/
+.profile/
+data/
+
+# runtime dumps
+approvals.json
+projects_dump.json
+*.dump.json
+*.jsonl
+*.log
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
