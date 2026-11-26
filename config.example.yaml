@@ -1,0 +1,73 @@
+profile:
+  user_data_dir: "./chrome-profile"
+  port: 9222
+
+pacing:
+  action_delay: [1.6, 5.2]
+  small_pause: [1.0, 2.6]
+  scan_interval_sec: 540
+  tick_sec: 90
+  active_hours: [9, 23]
+  active_days: [1, 2, 3, 4, 5]     # пн-пт, факт H13
+  max_offers_per_hour: 5
+  bid_gap: [90, 150]        # пауза между действиями на бирже, приём из sakurartro/kwork_bot
+
+human:
+  simple_latency_sec: [18, 55]      # H1: лёгкий вопрос, не более минуты
+  complex_latency_sec: [240, 420]   # H2: сложный, 4-7 минут
+  greeting_reset_hours: 5           # H8: приветствие повторно только после 5 часов
+  chunk_probability: 0.35           # H6: дробление на 2-3 сообщения
+  typo_rate: 0.004                  # H7: редко
+  typing_cps: [3.2, 7.5]
+  global_gap: [180, 900]
+  morning_warmup: [1200, 4200]
+  night_hold: [1200, 2400]
+
+policy:
+  min_price_rub: 1500
+  max_price_rub: 30000
+  hourly_rub: 1500
+  hourly_rub_new: 700          # пока отзывов меньше порога ниже, первые заказы берём за отзыв
+  new_account_reviews: 3
+  auto_offer: false
+  auto_deliver: false
+  shadow_mode_orders: 5
+  discount_requires_approval: true   # H10
+  rudeness_allowed: false            # H14
+
+persona:
+  display_name: "Ваше имя"
+  headline: "Python-разработчик: автоматизация, парсинг, API"
+  skills:
+    - "python"
+    - "парсинг"
+    - "автоматизация"
+    - "api"
+    - "telegram"
+    - "sql"
+  portfolio:
+    - "Парсер каталога на Python с выгрузкой в Excel"
+    - "Telegram-бот приёма заявок с уведомлениями"
+    - "Сервис автоматизации отчётов"
+  reviews_count: 0
+  tone: "спокойно, по делу, на «вы»"
+
+selectors:
+  # Подтверждено живым дампом 2026-11-23
+  orders_url: "https://kwork.ru/projects"
+  project_card: "div.want-card"
+  card_title: "h1.wants-card__header-title > a"
+  card_budget: ".wants-card__price"
+  offer_button: "span.projects-offer-btn:has-text('Предложить услугу')"
+  # Форма предложения — подтверждено dry-run 2026-11-23 (U2 закрыт)
+  offer_form_url: "https://kwork.ru/new_offer?project={id}"
+  offer_desc_editor: ".trumbowyg:has(textarea[name=description]) .trumbowyg-editor"
+  offer_name_editor: ".trumbowyg:has(textarea[name=name]) .trumbowyg-editor"
+  offer_price_input: "#offer-custom-price"
+  offer_deadline_toggle: ".vs__dropdown-toggle:has(input[placeholder='Срок выполнения'])"
+  offer_deadline_option: ".vs__dropdown-option"
+  offer_submit: "button:has-text('Предложить')"
+  # Чат — ещё не открывался, FILL до калибровки (U3)
+  chat_item: ""
+  chat_input: ""
+  chat_send: ""
